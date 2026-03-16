@@ -64,35 +64,67 @@ std::string getPassword() {
 }
 
 // =============================================
-//  WELCOME BANNER
+//  BIG ASCII ART - "BUDGET"
 // =============================================
-void printBanner() {
-    std::string line(68, '#');
-    std::cout << "\n" << GREEN << BOLD;
-    std::cout << "  " << line << "\n";
-    std::cout << "  #" << std::string(66, ' ') << "#\n";
-    std::cout << "  #" << "          $$   WELCOME TO BUDGET MANAGER   $$              " << "  #\n";
-    std::cout << "  #" << std::string(66, ' ') << "#\n";
-    std::cout << "  #" << "                Personal Finance Tracker v2.0                 " << "#\n";
-    std::cout << "  #" << std::string(66, ' ') << "#\n";
-    std::cout << "  " << line << "\n";
-    std::cout << RESET << "\n";
+void printBigBudget() {
+    std::cout << MAGENTA << BOLD;
+    std::cout << R"(
+  ██████╗ ██╗   ██╗██████╗  ██████╗ ███████╗████████╗
+  ██╔══██╗██║   ██║██╔══██╗██╔════╝ ██╔════╝╚══██╔══╝
+  ██████╔╝██║   ██║██║  ██║██║  ███╗█████╗     ██║   
+  ██╔══██╗██║   ██║██║  ██║██║   ██║██╔══╝     ██║   
+  ██████╔╝╚██████╔╝██████╔╝╚██████╔╝███████╗   ██║   
+  ╚═════╝  ╚═════╝ ╚═════╝  ╚═════╝ ╚══════╝   ╚═╝   
+)";
+    std::cout << RESET;
 }
 
 // =============================================
-//  LOADING BAR
+//  BIG ASCII ART - "MANAGER"
+// =============================================
+void printBigManager() {
+    std::cout << GREEN << BOLD;
+    std::cout << R"(
+  ███╗   ███╗ █████╗ ███╗   ██╗ █████╗  ██████╗ ███████╗██████╗ 
+  ████╗ ████║██╔══██╗████╗  ██║██╔══██╗██╔════╝ ██╔════╝██╔══██╗
+  ██╔████╔██║███████║██╔██╗ ██║███████║██║  ███╗█████╗  ██████╔╝
+  ██║╚██╔╝██║██╔══██║██║╚██╗██║██╔══██║██║   ██║██╔══╝  ██╔══██╗
+  ██║ ╚═╝ ██║██║  ██║██║ ╚████║██║  ██║╚██████╔╝███████╗██║  ██║
+  ╚═╝     ╚═╝╚═╝  ╚═╝╚═╝  ╚═══╝╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝
+)";
+    std::cout << RESET;
+}
+
+// =============================================
+//  BIG ASCII ART - "DASHBOARD"
+// =============================================
+void printBigDashboard() {
+    std::cout << MAGENTA << BOLD;
+    std::cout << R"(
+  ██████╗  █████╗ ███████╗██╗  ██╗██████╗  ██████╗  █████╗ ██████╗ ██████╗ 
+  ██╔══██╗██╔══██╗██╔════╝██║  ██║██╔══██╗██╔═══██╗██╔══██╗██╔══██╗██╔══██╗
+  ██║  ██║███████║███████╗███████║██████╔╝██║   ██║███████║██████╔╝██║  ██║
+  ██║  ██║██╔══██║╚════██║██╔══██║██╔══██╗██║   ██║██╔══██║██╔══██╗██║  ██║
+  ██████╔╝██║  ██║███████║██║  ██║██████╔╝╚██████╔╝██║  ██║██║  ██║██████╔╝
+  ╚═════╝ ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚═════╝  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═════╝ 
+)";
+    std::cout << RESET;
+}
+
+// =============================================
+//  LOADING BAR  (like friend's green bar)
 // =============================================
 void loadingBar(const std::string& label) {
     std::cout << "\n  " << GREEN << BOLD << label << RESET << "\n";
-    std::cout << "  Loading: [";
-    for (int i = 0; i <= 40; i++) {
-        std::cout << GREEN << BOLD << "#" << RESET;
+    std::cout << "  [";
+    for (int i = 0; i <= 50; i++) {
+        // Solid green filled block (green background + space)
+        std::cout << "\033[42m " << RESET;
         std::cout.flush();
-        std::this_thread::sleep_for(std::chrono::milliseconds(25));
+        std::this_thread::sleep_for(std::chrono::milliseconds(20));
     }
-    std::cout << "] " << GREEN << BOLD << "100%" << RESET << "\n\n";
-    std::cout << "  " << GREEN << BOLD << "[OK] Login Successful!" << RESET << "\n\n";
-    std::this_thread::sleep_for(std::chrono::milliseconds(600));
+    std::cout << "] " << GREEN << BOLD << "100%  Done!" << RESET << "\n\n";
+    std::this_thread::sleep_for(std::chrono::milliseconds(400));
 }
 
 // =============================================
@@ -134,13 +166,8 @@ void printLoginMenu() {
 //  MAIN MENU
 // =============================================
 void printMainMenu(const std::string& username, bool isGuest) {
-    std::cout << "\n" << MAGENTA << BOLD;
-    std::cout << "  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$\n";
-    std::cout << "  $                                                    $\n";
-    std::cout << "  $       >>>  BUDGET MANAGER DASHBOARD  <<<          $\n";
-    std::cout << "  $                                                    $\n";
-    std::cout << "  $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$\n";
-    std::cout << RESET << "\n";
+    // Big ASCII dashboard title
+    printBigDashboard();
 
     std::cout << "  " << GREEN << BOLD << "[+] Current user: " << username;
     if (isGuest) std::cout << " (Guest - Read Only)";
@@ -197,7 +224,8 @@ bool handleAuth(AuthManager& auth, User*& outUser, User& guestHolder) {
             return false;
         }
         outUser = &auth.getUser(username);
-        loadingBar("Loading Dashboard...");
+        printBigManager();
+        loadingBar("Loading MANAGER Dashboard");
         return true;
 
     } else if (choice == 2) {
@@ -211,13 +239,15 @@ bool handleAuth(AuthManager& auth, User*& outUser, User& guestHolder) {
             return false;
         }
         outUser = &auth.getUser(username);
-        loadingBar("Setting up your account...");
+        printBigManager();
+        loadingBar("Setting up your account");
         return true;
 
     } else if (choice == 3) {
         guestHolder = auth.getGuestUser();
         outUser = &guestHolder;
-        loadingBar("Loading Guest Mode...");
+        printBigManager();
+        loadingBar("Loading Guest Mode");
         return true;
 
     } else {
@@ -261,38 +291,81 @@ void budgetMenu(BudgetManager& manager, AuthManager& auth, User& user) {
 int main(int argc, char* argv[]) {
     enableANSI();
 
-    cxxopts::Options options("budget", "Personal Budget Manager");
+    cxxopts::Options options("budget", "Personal Budget Manager v2.0");
     options.add_options()
-        ("h,help",    "Show help")
-        ("v,version", "Show version")
-        ("u,user",    "Auto-login username", cxxopts::value<std::string>())
-        ("p,pass",    "Auto-login password", cxxopts::value<std::string>());
+        ("h,help",       "Show all available options")
+        ("v,version",    "Show program version")
+        ("u,user",       "Auto-login username",          cxxopts::value<std::string>())
+        ("p,pass",       "Auto-login password",          cxxopts::value<std::string>())
+        ("g,guest",      "Auto-login as Guest (read-only)")
+        ("l,list",       "Show all transactions and exit")
+        ("s,summary",    "Show monthly summary and exit")
+        ("b,breakdown",  "Show category breakdown and exit")
+        ("w,warnings",   "Show budget warnings and exit")
+        ("m,month",      "Filter transactions by month (YYYY-MM)", cxxopts::value<std::string>())
+        ("c,category",   "Filter transactions by category",        cxxopts::value<std::string>())
+        ("t,type",       "Filter transactions by type",            cxxopts::value<std::string>());
 
     auto result = options.parse(argc, argv);
 
     if (result.count("help")) {
-        std::cout << options.help() << "\n";
-        return 0;
-    }
-    if (result.count("version")) {
-        std::cout << "Personal Budget Manager v2.0\n";
+        std::cout << "\n" << GREEN << BOLD;
+        std::cout << "  ####################################################\n";
+        std::cout << "  #       Personal Budget Manager v2.0 - Help       #\n";
+        std::cout << "  ####################################################\n\n";
+        std::cout << RESET;
+
+        Table table;
+        table.add_row({"Option", "Short", "Description", "Example"});
+        table[0].format().font_style({FontStyle::bold}).font_color(Color::cyan);
+        table.add_row({"--help",      "-h", "Show this help",            "budget --help"});
+        table.add_row({"--version",   "-v", "Show version",              "budget --version"});
+        table.add_row({"--user",      "-u", "Auto-login username",        "budget -u admin -p 1234"});
+        table.add_row({"--pass",      "-p", "Auto-login password",        "budget -u admin -p 1234"});
+        table.add_row({"--guest",     "-g", "Login as Guest",            "budget --guest"});
+        table.add_row({"--list",      "-l", "Show all transactions",     "budget -u admin -p 1234 -l"});
+        table.add_row({"--summary",   "-s", "Show monthly summary",      "budget -u admin -p 1234 -s"});
+        table.add_row({"--breakdown", "-b", "Show category breakdown",   "budget -u admin -p 1234 -b"});
+        table.add_row({"--warnings",  "-w", "Show budget warnings",      "budget -u admin -p 1234 -w"});
+        table.add_row({"--month",     "-m", "Filter by month (YYYY-MM)", "budget -u admin -p 1234 -m 2026-03"});
+        table.add_row({"--category",  "-c", "Filter by category",        "budget -u admin -p 1234 -c food"});
+        table.add_row({"--type",      "-t", "Filter by type",            "budget -u admin -p 1234 -t income"});
+        table.column(0).format().width(14);
+        table.column(1).format().width(8);
+        table.column(2).format().width(28);
+        table.column(3).format().width(32);
+        std::cout << table << "\n";
         return 0;
     }
 
-    printBanner();
+    if (result.count("version")) {
+        std::cout << GREEN << BOLD << "\n  Personal Budget Manager v2.0\n" << RESET;
+        std::cout << "  Built with: nlohmann/json, tabulate, cxxopts\n\n";
+        return 0;
+    }
+
+    // Show big ASCII art banner
+    printBigBudget();
+    printBigManager();
 
     AuthManager auth;
     User* currentUser = nullptr;
     User guestHolder;
 
-    if (result.count("user") && result.count("pass")) {
+    if (result.count("guest")) {
+        guestHolder = auth.getGuestUser();
+        currentUser = &guestHolder;
+        loadingBar("Loading Guest Mode");
+    }
+
+    if (!currentUser && result.count("user") && result.count("pass")) {
         std::string u = result["user"].as<std::string>();
         std::string p = result["pass"].as<std::string>();
         if (auth.login(u, p)) {
             currentUser = &auth.getUser(u);
-            loadingBar("Auto-login...");
+            loadingBar("Loading MANAGER Dashboard");
         } else {
-            std::cout << "  " << RED << "[!!] Auto-login failed." << RESET << "\n";
+            std::cout << "  " << RED << "[!!] Auto-login failed." << RESET << "\n\n";
         }
     }
 
@@ -304,14 +377,27 @@ int main(int argc, char* argv[]) {
                 std::cout << "\n  " << GREEN << "[>>] Goodbye!\n\n" << RESET;
                 return 0;
             }
-            printBanner();
+            printBigBudget();
+            printBigManager();
         }
     }
 
     BudgetManager manager(currentUser->isGuest);
     manager.load(*currentUser);
 
-    budgetMenu(manager, auth, *currentUser);
+    if (result.count("list") || result.count("month") ||
+        result.count("category") || result.count("type")) {
+        std::string month    = result.count("month")    ? result["month"].as<std::string>()    : "";
+        std::string category = result.count("category") ? result["category"].as<std::string>() : "";
+        std::string type     = result.count("type")     ? result["type"].as<std::string>()     : "";
+        manager.viewTransactions(month, category, type);
+        manager.save(*currentUser);
+        return 0;
+    }
+    if (result.count("summary"))   { manager.monthlySummary();    return 0; }
+    if (result.count("breakdown")) { manager.categoryBreakdown(); return 0; }
+    if (result.count("warnings"))  { manager.checkWarnings();     return 0; }
 
+    budgetMenu(manager, auth, *currentUser);
     return 0;
 }
